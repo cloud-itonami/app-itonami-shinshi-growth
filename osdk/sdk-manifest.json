@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-shinshi-growth-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiShinshiGrowth",
+  "ontologySha256": "f1dd921ade40f93fd6dd66a9a3a8bc6311f351edfab93779eb4e79a6ab6584bc",
+  "ontologyMetadataSha256": "a72714c4b51460cc38b56fc7bd5bf164575deb2c0ae1e344ea0865c0f3ecef72",
+  "sdkTreeSha256": "98289f0567d646151d3498457244f9fe343fd6d7b0ccf4a92a67c02911ad6d1b",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d598061e2a8a9915d16da785e76a3411592a1f50f97e96ac4a03b093b757fdb9"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "29d06172897b1bf93ef945f0cb9d172a2966f58cf090a7e1ed75a912f87261fe"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2f9578f72e0e4bc57e4f196f794a3125bf5fe8cdb9673b83354212197d672685"
+    },
+    {
+      "path": "sdk/ontology/actions/executeRevenuePilot.ts",
+      "sha256": "b651e80ee275ca052be020fc2e6acd9474dafdb24f1df11745f6c9f313f76f93"
+    },
+    {
+      "path": "sdk/ontology/actions/issueGovernorDirective.ts",
+      "sha256": "4dfe3a461fb54cec8c658265dd3b8e1cff66b2160147097c39623caf734f0e4d"
+    },
+    {
+      "path": "sdk/ontology/actions/onboardGrowthTenant.ts",
+      "sha256": "6d6a74bc1d69b1e97a283606b7ee04150da2b84501ec86cf5fba5fcaa2254a46"
+    },
+    {
+      "path": "sdk/ontology/actions/publishContentDraft.ts",
+      "sha256": "e16b83b5d9b3dd8844f8343b8c0c81819b27b63592a580f43dfab4e893f985f4"
+    },
+    {
+      "path": "sdk/ontology/actions/rankExperimentCandidates.ts",
+      "sha256": "fd198dba69c7b963a3b73779a0e81e1f35d3e1486d763ed06859216481cd1340"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "74011ea1116f3bdefc9e7cba62fb31ad6560a65aeb52e1dc19f20fbdff0672b3"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ca12a8231806b20d7b516f1099b6efb9ab94bd6c43220e06f50951ce94449096"
+    },
+    {
+      "path": "sdk/ontology/objects/ContentPublication.ts",
+      "sha256": "984810d265b11a92c0ce0004b2abe92e388378efa8dfc125a0d107af22dc7377"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDirective.ts",
+      "sha256": "25e6aafea856321644a4d80e35c9e4177cce367655c43c3b53814f58ed9e1e7f"
+    },
+    {
+      "path": "sdk/ontology/objects/GrowthMetric.ts",
+      "sha256": "27eb25bb564e9ef3faea8eac352fec9925fb7d1440cf6ca93200e47bf1f4e289"
+    },
+    {
+      "path": "sdk/ontology/objects/GrowthTenant.ts",
+      "sha256": "50774faa8c97c49c58a75689b37288ada5dae640c0d62e3cdd70a336bb756b62"
+    },
+    {
+      "path": "sdk/ontology/objects/RevenueExperiment.ts",
+      "sha256": "79fa9ef02278fe2ab2e7cb1c890e8e4b8d87d48de4a2806647de36a42ee00b79"
+    },
+    {
+      "path": "sdk/ontology/objects/RevenuePilotRun.ts",
+      "sha256": "38f083a3467383f3c2dfb9eaa45698698718e237948d6845cfd40a240f36e8ce"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
