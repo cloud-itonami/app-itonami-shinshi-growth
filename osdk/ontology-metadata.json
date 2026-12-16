@@ -2,7 +2,7 @@
   "actionTypes": {
     "execute-revenue-pilot": {
       "apiName": "execute-revenue-pilot",
-      "description": "Launches a new revenue agent pilot run for a tenant using the revenue_pilot.kotoba simulation loop.",
+      "description": "Transitions a revenue pilot run from VALIDATE_ONLY to VALIDATE_AND_EXECUTE, binding the validation digest and launching the growth loop.",
       "displayName": "Execute Revenue Pilot",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,21 +109,39 @@
             }
           }
         },
-        "isCompleted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsCompleted",
-          "required": false,
-          "typeClasses": []
-        },
-        "runLabel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RunLabel",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pilotStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PilotStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunId",
           "required": true,
           "typeClasses": []
         },
@@ -124,24 +151,6 @@
           },
           "description": "",
           "displayName": "StartedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "tickCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "TickCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "totalRevenueDelta": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "TotalRevenueDelta",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +178,7 @@
     },
     "issue-governor-directive": {
       "apiName": "issue-governor-directive",
-      "description": "Creates a new directive from the MarketingGovernor to constrain growth-LLM behavior or escalate a concern.",
+      "description": "Issues a MarketingGovernor directive to approve, reject, or adjust the execution posture of a revenue pilot run.",
       "displayName": "Issue Governor Directive",
       "operations": [
         {
@@ -178,12 +187,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "directiveId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DirectiveId",
           "required": true,
           "typeClasses": []
         },
@@ -276,12 +303,12 @@
             }
           }
         },
-        "isActive": {
+        "isEnforced": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsEnforced",
           "required": false,
           "typeClasses": []
         },
@@ -294,6 +321,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "rationale": {
           "dataType": {
             "type": "string"
@@ -303,13 +339,13 @@
           "required": true,
           "typeClasses": []
         },
-        "severity": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Severity",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +372,7 @@
     },
     "onboard-growth-tenant": {
       "apiName": "onboard-growth-tenant",
-      "description": "Initiates the tenant_onboarding pipeline for a new club-shinshi tenant, setting up initial configuration and revenue targets.",
+      "description": "Registers a new club-shinshi tenant onto the itonami growth-loop platform, initiating the onboarding pipeline and setting initial egress posture.",
       "displayName": "Onboard Growth Tenant",
       "operations": [
         {
@@ -345,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -434,21 +479,12 @@
             }
           }
         },
-        "isActive": {
+        "legalEntityName": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "monthlyRevenueTarget": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "MonthlyRevenueTarget",
+          "displayName": "LegalEntityName",
           "required": true,
           "typeClasses": []
         },
@@ -470,12 +506,30 @@
           "required": true,
           "typeClasses": []
         },
-        "tenantName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TenantName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "tenantCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TenantCode",
           "required": true,
           "typeClasses": []
         },
@@ -503,7 +557,7 @@
     },
     "publish-content-draft": {
       "apiName": "publish-content-draft",
-      "description": "Triggers the publisher pipeline to distribute a growth-LLM-drafted content piece to the designated channel.",
+      "description": "Promotes a content draft from DRAFT or REVIEWING state to PUBLISHED, distributing it to the target tenant.",
       "displayName": "Publish Content Draft",
       "operations": [
         {
@@ -512,13 +566,13 @@
         }
       ],
       "parameters": {
-        "channel": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Channel",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -530,12 +584,12 @@
           "required": true,
           "typeClasses": []
         },
-        "draftQualityScore": {
+        "draftTitle": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "DraftQualityScore",
+          "displayName": "DraftTitle",
           "required": true,
           "typeClasses": []
         },
@@ -628,6 +682,33 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "publicationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationStatus",
+          "required": true,
+          "typeClasses": []
+        },
         "publishedAt": {
           "dataType": {
             "type": "timestamp"
@@ -637,13 +718,13 @@
           "required": false,
           "typeClasses": []
         },
-        "title": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Title",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +751,7 @@
     },
     "rank-experiment-candidates": {
       "apiName": "rank-experiment-candidates",
-      "description": "Invokes experiment_ranking.kotoba to score and prioritize pending experiments based on expected revenue impact.",
+      "description": "Executes the experiment_ranking.kotoba pipeline to score and rank growth experiment candidates for a given tenant.",
       "displayName": "Rank Experiment Candidates",
       "operations": [
         {
@@ -679,6 +760,24 @@
         }
       ],
       "parameters": {
+        "candidateStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CandidateStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -733,12 +832,12 @@
             }
           }
         },
-        "experimentName": {
+        "experimentCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ExperimentName",
+          "displayName": "ExperimentCode",
           "required": true,
           "typeClasses": []
         },
@@ -786,31 +885,31 @@
           "required": true,
           "typeClasses": []
         },
-        "isArchived": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsArchived",
-          "required": false,
-          "typeClasses": []
-        },
-        "priorityScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "PriorityScore",
-          "required": false,
-          "typeClasses": []
-        },
-        "status": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "rankScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RankScore",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -838,117 +937,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-shinshi-growth under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ContentPublication": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,12 +1048,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "experiment",
+          "apiName": "tenant",
           "cardinality": "ONE",
-          "displayName": "experiment",
+          "displayName": "tenant",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RevenueExperiment.experiment-publications.ContentPublication",
-          "objectTypeApiName": "RevenueExperiment",
+          "linkTypeRid": "ri.GrowthTenant.tenant-publication.ContentPublication",
+          "objectTypeApiName": "GrowthTenant",
           "status": "ACTIVE"
         }
       ],
@@ -970,7 +1061,7 @@
         "aliases": [],
         "apiName": "ContentPublication",
         "datasources": [],
-        "description": "A piece of marketing content drafted by the growth-LLM and published via the publisher pipeline.",
+        "description": "A published content draft produced by the growth-LLM pipeline, distributed to tenants as part of the revenue growth loop.",
         "displayName": "Content Publication",
         "icon": {
           "color": "#2D72D2",
@@ -980,12 +1071,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "channel": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Channel",
-            "rid": "ri.ContentPublication.channel",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ContentPublication.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1004,12 +1095,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "draftQualityScore": {
+          "draftTitle": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "DraftQualityScore",
-            "rid": "ri.ContentPublication.draftQualityScore",
+            "displayName": "DraftTitle",
+            "rid": "ri.ContentPublication.draftTitle",
             "status": {
               "type": "active"
             },
@@ -1076,6 +1167,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ContentPublication.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationId",
+            "rid": "ri.ContentPublication.publicationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationStatus",
+            "rid": "ri.ContentPublication.publicationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "publishedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1088,12 +1215,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "title": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Title",
-            "rid": "ri.ContentPublication.title",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ContentPublication.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1134,7 +1261,7 @@
     "GovernorDirective": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1143,11 +1270,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "experiments",
+          "apiName": "directives",
           "cardinality": "MANY",
-          "displayName": "experiments",
-          "linkTypeRid": "ri.GovernorDirective.directive-experiments.RevenueExperiment",
-          "objectTypeApiName": "RevenueExperiment",
+          "displayName": "directives",
+          "linkTypeRid": "ri.GovernorDirective.governor-directive-target.RevenuePilotRun",
+          "objectTypeApiName": "RevenuePilotRun",
           "status": "ACTIVE"
         }
       ],
@@ -1155,7 +1282,7 @@
         "aliases": [],
         "apiName": "GovernorDirective",
         "datasources": [],
-        "description": "A directive issued by the MarketingGovernor (governor.kotoba) to constrain or guide growth-LLM behavior.",
+        "description": "A directive issued by the MarketingGovernor to enforce policy, approve or reject growth operations, or adjust tenant egress posture.",
         "displayName": "Governor Directive",
         "icon": {
           "color": "#2D72D2",
@@ -1165,12 +1292,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GovernorDirective.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.GovernorDirective.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "directiveId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DirectiveId",
+            "rid": "ri.GovernorDirective.directiveId",
             "status": {
               "type": "active"
             },
@@ -1237,12 +1388,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isEnforced": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.GovernorDirective.isActive",
+            "displayName": "IsEnforced",
+            "rid": "ri.GovernorDirective.isEnforced",
             "status": {
               "type": "active"
             },
@@ -1261,6 +1412,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GovernorDirective.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "rationale": {
             "dataType": {
               "type": "string"
@@ -1273,12 +1436,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "severity": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Severity",
-            "rid": "ri.GovernorDirective.severity",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GovernorDirective.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1319,7 +1482,7 @@
     "GrowthMetric": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1328,12 +1491,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "tenant",
+          "apiName": "pilotRun",
           "cardinality": "ONE",
-          "displayName": "tenant",
+          "displayName": "pilotRun",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GrowthTenant.tenant-metrics.GrowthMetric",
-          "objectTypeApiName": "GrowthTenant",
+          "linkTypeRid": "ri.RevenuePilotRun.pilot-run-metric.GrowthMetric",
+          "objectTypeApiName": "RevenuePilotRun",
           "status": "ACTIVE"
         }
       ],
@@ -1341,7 +1504,7 @@
         "aliases": [],
         "apiName": "GrowthMetric",
         "datasources": [],
-        "description": "A measured metric tracked by metrics.kotoba for evaluating experiment and tenant performance.",
+        "description": "A measured growth metric captured during a revenue pilot run, used to evaluate experiment outcomes and tenant performance.",
         "displayName": "Growth Metric",
         "icon": {
           "color": "#2D72D2",
@@ -1351,12 +1514,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "baselineValue": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "BaselineValue",
-            "rid": "ri.GrowthMetric.baselineValue",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GrowthMetric.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1423,12 +1586,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAboveBaseline": {
+          "isBaseline": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAboveBaseline",
-            "rid": "ri.GrowthMetric.isAboveBaseline",
+            "displayName": "IsBaseline",
+            "rid": "ri.GrowthMetric.isBaseline",
             "status": {
               "type": "active"
             },
@@ -1441,6 +1604,18 @@
             },
             "displayName": "MeasuredAt",
             "rid": "ri.GrowthMetric.measuredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "metricCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MetricCode",
+            "rid": "ri.GrowthMetric.metricCode",
             "status": {
               "type": "active"
             },
@@ -1465,6 +1640,30 @@
             },
             "displayName": "MetricValue",
             "rid": "ri.GrowthMetric.metricValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GrowthMetric.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GrowthMetric.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1505,7 +1704,7 @@
     "GrowthTenant": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1517,24 +1716,34 @@
           "apiName": "experiments",
           "cardinality": "MANY",
           "displayName": "experiments",
-          "linkTypeRid": "ri.GrowthTenant.tenant-experiments.RevenueExperiment",
+          "linkTypeRid": "ri.GrowthTenant.tenant-experiment.RevenueExperiment",
           "objectTypeApiName": "RevenueExperiment",
           "status": "ACTIVE"
         },
         {
-          "apiName": "metrics",
+          "apiName": "publications",
           "cardinality": "MANY",
-          "displayName": "metrics",
-          "linkTypeRid": "ri.GrowthTenant.tenant-metrics.GrowthMetric",
-          "objectTypeApiName": "GrowthMetric",
+          "displayName": "publications",
+          "linkTypeRid": "ri.GrowthTenant.tenant-publication.ContentPublication",
+          "objectTypeApiName": "ContentPublication",
           "status": "ACTIVE"
         },
         {
-          "apiName": "pilotRuns",
-          "cardinality": "MANY",
-          "displayName": "pilotRuns",
-          "linkTypeRid": "ri.GrowthTenant.tenant-pilot-runs.RevenuePilotRun",
-          "objectTypeApiName": "RevenuePilotRun",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.shinshi-growth-actor-to-repository-anchor.GrowthTenant",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.shinshi-growth-actor-to-canonical-parent.GrowthTenant",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1542,7 +1751,7 @@
         "aliases": [],
         "apiName": "GrowthTenant",
         "datasources": [],
-        "description": "A club-shinshi tenant onboarded onto the itonami growth-loop-as-a-service platform.",
+        "description": "A registered club-shinshi tenant onboarded onto the itonami growth-loop platform, representing a distinct legal entity receiving growth-LLM services.",
         "displayName": "Growth Tenant",
         "icon": {
           "color": "#2D72D2",
@@ -1552,6 +1761,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GrowthTenant.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1612,24 +1833,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "legalEntityName": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.GrowthTenant.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "monthlyRevenueTarget": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "MonthlyRevenueTarget",
-            "rid": "ri.GrowthTenant.monthlyRevenueTarget",
+            "displayName": "LegalEntityName",
+            "rid": "ri.GrowthTenant.legalEntityName",
             "status": {
               "type": "active"
             },
@@ -1660,12 +1869,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tenantName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TenantName",
-            "rid": "ri.GrowthTenant.tenantName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GrowthTenant.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GrowthTenant.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tenantCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TenantCode",
+            "rid": "ri.GrowthTenant.tenantCode",
             "status": {
               "type": "active"
             },
@@ -1706,7 +1939,7 @@
     "RevenueExperiment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1719,25 +1952,16 @@
           "cardinality": "ONE",
           "displayName": "tenant",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GrowthTenant.tenant-experiments.RevenueExperiment",
+          "linkTypeRid": "ri.GrowthTenant.tenant-experiment.RevenueExperiment",
           "objectTypeApiName": "GrowthTenant",
           "status": "ACTIVE"
         },
         {
-          "apiName": "publications",
+          "apiName": "pilotRuns",
           "cardinality": "MANY",
-          "displayName": "publications",
-          "linkTypeRid": "ri.RevenueExperiment.experiment-publications.ContentPublication",
-          "objectTypeApiName": "ContentPublication",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "directive",
-          "cardinality": "ONE",
-          "displayName": "directive",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GovernorDirective.directive-experiments.RevenueExperiment",
-          "objectTypeApiName": "GovernorDirective",
+          "displayName": "pilotRuns",
+          "linkTypeRid": "ri.RevenueExperiment.experiment-pilot-run.RevenuePilotRun",
+          "objectTypeApiName": "RevenuePilotRun",
           "status": "ACTIVE"
         }
       ],
@@ -1745,7 +1969,7 @@
         "aliases": [],
         "apiName": "RevenueExperiment",
         "datasources": [],
-        "description": "A growth experiment targeting revenue uplift for a club-shinshi tenant, managed through the experiment ranking pipeline.",
+        "description": "A ranked growth experiment candidate scoped to a specific tenant, used to drive revenue pilot runs through controlled A/B or phased rollout.",
         "displayName": "Revenue Experiment",
         "icon": {
           "color": "#2D72D2",
@@ -1755,6 +1979,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "candidateStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CandidateStatus",
+            "rid": "ri.RevenueExperiment.candidateStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RevenueExperiment.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1803,12 +2051,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "experimentName": {
+          "experimentCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExperimentName",
-            "rid": "ri.RevenueExperiment.experimentName",
+            "displayName": "ExperimentCode",
+            "rid": "ri.RevenueExperiment.experimentCode",
             "status": {
               "type": "active"
             },
@@ -1839,36 +2087,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isArchived": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsArchived",
-            "rid": "ri.RevenueExperiment.isArchived",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "priorityScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "PriorityScore",
-            "rid": "ri.RevenueExperiment.priorityScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.RevenueExperiment.status",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RevenueExperiment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rankScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RankScore",
+            "rid": "ri.RevenueExperiment.rankScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RevenueExperiment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1909,7 +2157,7 @@
     "RevenuePilotRun": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1918,12 +2166,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "tenant",
+          "apiName": "experiment",
           "cardinality": "ONE",
-          "displayName": "tenant",
+          "displayName": "experiment",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GrowthTenant.tenant-pilot-runs.RevenuePilotRun",
-          "objectTypeApiName": "GrowthTenant",
+          "linkTypeRid": "ri.RevenueExperiment.experiment-pilot-run.RevenuePilotRun",
+          "objectTypeApiName": "RevenueExperiment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "metrics",
+          "cardinality": "MANY",
+          "displayName": "metrics",
+          "linkTypeRid": "ri.RevenuePilotRun.pilot-run-metric.GrowthMetric",
+          "objectTypeApiName": "GrowthMetric",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "pilotRun",
+          "cardinality": "ONE",
+          "displayName": "pilotRun",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GovernorDirective.governor-directive-target.RevenuePilotRun",
+          "objectTypeApiName": "GovernorDirective",
           "status": "ACTIVE"
         }
       ],
@@ -1931,7 +2196,7 @@
         "aliases": [],
         "apiName": "RevenuePilotRun",
         "datasources": [],
-        "description": "A scheduled pilot execution of the revenue agent pipeline (revenue_pilot.kotoba) for a specific tenant.",
+        "description": "An executed revenue pilot run binding an experiment to a tenant, tracking the full lifecycle from VALIDATE_ONLY admission through VALIDATE_AND_EXECUTE.",
         "displayName": "Revenue Pilot Run",
         "icon": {
           "color": "#2D72D2",
@@ -1941,6 +2206,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RevenuePilotRun.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2001,24 +2278,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCompleted": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsCompleted",
-            "rid": "ri.RevenuePilotRun.isCompleted",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RevenuePilotRun.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runLabel": {
+          "pilotStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RunLabel",
-            "rid": "ri.RevenuePilotRun.runLabel",
+            "displayName": "PilotStatus",
+            "rid": "ri.RevenuePilotRun.pilotStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RevenuePilotRun.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunId",
+            "rid": "ri.RevenuePilotRun.runId",
             "status": {
               "type": "active"
             },
@@ -2031,30 +2332,6 @@
             },
             "displayName": "StartedAt",
             "rid": "ri.RevenuePilotRun.startedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "tickCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "TickCount",
-            "rid": "ri.RevenuePilotRun.tickCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "totalRevenueDelta": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "TotalRevenueDelta",
-            "rid": "ri.RevenuePilotRun.totalRevenueDelta",
             "status": {
               "type": "active"
             },
@@ -2091,54 +2368,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "shinshiGrowthActorGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "shinshiGrowthActorGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.shinshi-growth-actor-to-repository-anchor.GrowthTenant",
+          "objectTypeApiName": "GrowthTenant",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "shinshiGrowthActorDomainItems",
+          "cardinality": "MANY",
+          "displayName": "shinshiGrowthActorDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.shinshi-growth-actor-to-canonical-parent.GrowthTenant",
+          "objectTypeApiName": "GrowthTenant",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiShinshiGrowth",
-    "description": "Ontology for the growth-LLM ⊣ MarketingGovernor actor that drives revenue experiments, tenant onboarding, and content publishing for club-shinshi via the itonami platform.",
-    "displayName": "Shinshi Growth Loop Ontology",
+    "description": "Growth-loop-as-a-service ontology governing the itonami-to-club-shinshi revenue pilot lifecycle, from tenant onboarding through experiment ranking, content publication, and governor directive enforcem",
+    "displayName": "Shinshi Growth Actor Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-shinshi-growth-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

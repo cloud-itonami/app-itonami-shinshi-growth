@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GrowthTenant } from './GrowthTenant.js';
+import type { RevenuePilotRun } from './RevenuePilotRun.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,33 @@ import type {
 
 export namespace GrowthMetric {
   export type PropertyKeys =
-    | 'baselineValue'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAboveBaseline'
+    | 'isBaseline'
     | 'measuredAt'
+    | 'metricCode'
     | 'metricName'
     | 'metricValue'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly tenant: $SingleLinkAccessor<GrowthTenant>;
+    readonly pilotRun: $SingleLinkAccessor<RevenuePilotRun>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BaselineValue'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly baselineValue: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,15 +77,21 @@ export namespace GrowthMetric {
     /**
      *   property status: active
      *
-     *   display name: 'IsAboveBaseline'
+     *   display name: 'IsBaseline'
      */
-    readonly isAboveBaseline: $PropType['boolean'] | undefined;
+    readonly isBaseline: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'MeasuredAt'
      */
     readonly measuredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MetricCode'
+     */
+    readonly metricCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,6 +104,18 @@ export namespace GrowthMetric {
      *   display name: 'MetricValue'
      */
     readonly metricValue: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface GrowthMetric extends $ObjectTypeDefinition {
     strictProps: GrowthMetric.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GrowthMetric';
-    description: 'A measured metric tracked by metrics.kotoba for evaluating experiment and tenant performance.';
+    description: 'A measured growth metric captured during a revenue pilot run, used to evaluate experiment outcomes and tenant performance.';
     displayName: 'Growth Metric';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface GrowthMetric extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      tenant: $ObjectMetadata.Link<GrowthTenant, false>;
+      pilotRun: $ObjectMetadata.Link<RevenuePilotRun, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,9 @@ export interface GrowthMetric extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BaselineValue'
+       *   display name: 'CanonicalTargetId'
        */
-      baselineValue: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +218,21 @@ export interface GrowthMetric extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAboveBaseline'
+       *   display name: 'IsBaseline'
        */
-      isAboveBaseline: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isBaseline: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'MeasuredAt'
        */
       measuredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MetricCode'
+       */
+      metricCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,6 +245,18 @@ export interface GrowthMetric extends $ObjectTypeDefinition {
        *   display name: 'MetricValue'
        */
       metricValue: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -12,9 +12,11 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   ContentPublication,
+  RepositoryAnchor,
   GovernorDirective,
   GrowthMetric,
   GrowthTenant,
+  SekaiShushuDomain,
   RevenueExperiment,
   RevenuePilotRun,
 } from './ontology/objects.js';

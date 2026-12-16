@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace onboardGrowthTenant {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,17 +47,11 @@ export namespace onboardGrowthTenant {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    monthlyRevenueTarget: {
-      displayName: 'MonthlyRevenueTarget';
+    legalEntityName: {
+      displayName: 'LegalEntityName';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
     onboardedAt: {
       displayName: 'OnboardedAt';
@@ -65,8 +65,20 @@ export namespace onboardGrowthTenant {
       nullable: false;
       type: 'string';
     };
-    tenantName: {
-      displayName: 'TenantName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    tenantCode: {
+      displayName: 'TenantCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,9 +98,11 @@ export namespace onboardGrowthTenant {
   };
 
   /**
-   * Initiates the tenant_onboarding pipeline for a new club-shinshi tenant, setting up initial configuration and revenue targets.
+   * Registers a new club-shinshi tenant onto the itonami growth-loop platform, initiating the onboarding pipeline and setting initial egress posture.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +113,17 @@ export namespace onboardGrowthTenant {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly monthlyRevenueTarget: ActionParam.PrimitiveType<'double'>;
+    readonly legalEntityName: ActionParam.PrimitiveType<'string'>;
 
     readonly onboardedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly onboardingStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly tenantName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly tenantCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace onboardGrowthTenant {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates the tenant_onboarding pipeline for a new club-shinshi tenant, setting up initial configuration and revenue targets.
+     * Registers a new club-shinshi tenant onto the itonami growth-loop platform, initiating the onboarding pipeline and setting initial egress posture.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: onboardGrowthTenant.Params,
@@ -132,29 +148,31 @@ export namespace onboardGrowthTenant {
 }
 
 /**
- * Initiates the tenant_onboarding pipeline for a new club-shinshi tenant, setting up initial configuration and revenue targets.
+ * Registers a new club-shinshi tenant onto the itonami growth-loop platform, initiating the onboarding pipeline and setting initial egress posture.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"double">} monthlyRevenueTarget
+ * @param {ActionParam.PrimitiveType<"string">} legalEntityName
  * @param {ActionParam.PrimitiveType<"timestamp">} [onboardedAt]
  * @param {ActionParam.PrimitiveType<"string">} onboardingStatus
- * @param {ActionParam.PrimitiveType<"string">} tenantName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} tenantCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface onboardGrowthTenant extends ActionDefinition<onboardGrowthTenant.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'onboardGrowthTenant';
-    description: 'Initiates the tenant_onboarding pipeline for a new club-shinshi tenant, setting up initial configuration and revenue targets.';
+    description: 'Registers a new club-shinshi tenant onto the itonami growth-loop platform, initiating the onboarding pipeline and setting initial egress posture.';
     displayName: 'Onboard Growth Tenant';
     modifiedEntities: {
       GrowthTenant: {

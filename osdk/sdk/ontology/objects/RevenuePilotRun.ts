@@ -1,7 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GrowthTenant } from './GrowthTenant.js';
+import type { RevenueExperiment } from './RevenueExperiment.js';
+import type { GrowthMetric } from './GrowthMetric.js';
+import type { GovernorDirective } from './GovernorDirective.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +19,33 @@ import type {
 
 export namespace RevenuePilotRun {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompleted'
-    | 'runLabel'
+    | 'ontologyVerificationState'
+    | 'pilotStatus'
+    | 'repositoryAnchorId'
+    | 'runId'
     | 'startedAt'
-    | 'tickCount'
-    | 'totalRevenueDelta'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly tenant: $SingleLinkAccessor<GrowthTenant>;
+    readonly experiment: $SingleLinkAccessor<RevenueExperiment>;
+    readonly metrics: GrowthMetric.ObjectSet;
+    readonly pilotRun: $SingleLinkAccessor<GovernorDirective>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +79,33 @@ export namespace RevenuePilotRun {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunLabel'
+     *   display name: 'PilotStatus'
      */
-    readonly runLabel: $PropType['string'] | undefined;
+    readonly pilotStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RunId'
+     */
+    readonly runId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'StartedAt'
      */
     readonly startedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TickCount'
-     */
-    readonly tickCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TotalRevenueDelta'
-     */
-    readonly totalRevenueDelta: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +148,7 @@ export interface RevenuePilotRun extends $ObjectTypeDefinition {
     strictProps: RevenuePilotRun.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RevenuePilotRun';
-    description: 'A scheduled pilot execution of the revenue agent pipeline (revenue_pilot.kotoba) for a specific tenant.';
+    description: 'An executed revenue pilot run binding an experiment to a tenant, tracking the full lifecycle from VALIDATE_ONLY admission through VALIDATE_AND_EXECUTE.';
     displayName: 'Revenue Pilot Run';
     icon: {
       type: 'blueprint';
@@ -146,18 +157,26 @@ export interface RevenuePilotRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      tenant: $ObjectMetadata.Link<GrowthTenant, false>;
+      experiment: $ObjectMetadata.Link<RevenueExperiment, false>;
+      metrics: $ObjectMetadata.Link<GrowthMetric, true>;
+      pilotRun: $ObjectMetadata.Link<GovernorDirective, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +210,33 @@ export interface RevenuePilotRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'OntologyVerificationState'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunLabel'
+       *   display name: 'PilotStatus'
        */
-      runLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      pilotStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RunId'
+       */
+      runId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'StartedAt'
        */
       startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TickCount'
-       */
-      tickCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TotalRevenueDelta'
-       */
-      totalRevenueDelta: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

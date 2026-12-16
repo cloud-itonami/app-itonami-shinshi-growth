@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishContentDraft {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    channel: {
-      displayName: 'Channel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,11 +23,11 @@ export namespace publishContentDraft {
       nullable: false;
       type: 'timestamp';
     };
-    draftQualityScore: {
-      displayName: 'DraftQualityScore';
+    draftTitle: {
+      displayName: 'DraftTitle';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,16 +59,34 @@ export namespace publishContentDraft {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    publicationId: {
+      displayName: 'PublicationId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    publicationStatus: {
+      displayName: 'PublicationStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     publishedAt: {
       displayName: 'PublishedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    title: {
-      displayName: 'Title';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,14 +104,14 @@ export namespace publishContentDraft {
   };
 
   /**
-   * Triggers the publisher pipeline to distribute a growth-LLM-drafted content piece to the designated channel.
+   * Promotes a content draft from DRAFT or REVIEWING state to PUBLISHED, distributing it to the target tenant.
    */
   export interface Params {
-    readonly channel: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly draftQualityScore: ActionParam.PrimitiveType<'double'>;
+    readonly draftTitle: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +123,15 @@ export namespace publishContentDraft {
 
     readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly publicationId: ActionParam.PrimitiveType<'string'>;
+
+    readonly publicationStatus: ActionParam.PrimitiveType<'string'>;
+
     readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly title: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace publishContentDraft {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Triggers the publisher pipeline to distribute a growth-LLM-drafted content piece to the designated channel.
+     * Promotes a content draft from DRAFT or REVIEWING state to PUBLISHED, distributing it to the target tenant.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishContentDraft.Params,
@@ -132,29 +156,32 @@ export namespace publishContentDraft {
 }
 
 /**
- * Triggers the publisher pipeline to distribute a growth-LLM-drafted content piece to the designated channel.
+ * Promotes a content draft from DRAFT or REVIEWING state to PUBLISHED, distributing it to the target tenant.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} channel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} draftQualityScore
+ * @param {ActionParam.PrimitiveType<"string">} draftTitle
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} publicationId
+ * @param {ActionParam.PrimitiveType<"string">} publicationStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
- * @param {ActionParam.PrimitiveType<"string">} title
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishContentDraft extends ActionDefinition<publishContentDraft.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishContentDraft';
-    description: 'Triggers the publisher pipeline to distribute a growth-LLM-drafted content piece to the designated channel.';
+    description: 'Promotes a content draft from DRAFT or REVIEWING state to PUBLISHED, distributing it to the target tenant.';
     displayName: 'Publish Content Draft';
     modifiedEntities: {
       ContentPublication: {
