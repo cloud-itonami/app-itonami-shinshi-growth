@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace rankExperimentCandidates {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    candidateStatus: {
+      displayName: 'CandidateStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,8 +47,8 @@ export namespace rankExperimentCandidates {
       nullable: false;
       type: 'string';
     };
-    experimentName: {
-      displayName: 'ExperimentName';
+    experimentCode: {
+      displayName: 'ExperimentCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,22 +65,22 @@ export namespace rankExperimentCandidates {
       nullable: false;
       type: 'string';
     };
-    isArchived: {
-      displayName: 'IsArchived';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    priorityScore: {
-      displayName: 'PriorityScore';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    status: {
-      displayName: 'Status';
+    rankScore: {
+      displayName: 'RankScore';
       multiplicity: false;
       nullable: false;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,9 +98,13 @@ export namespace rankExperimentCandidates {
   };
 
   /**
-   * Invokes experiment_ranking.kotoba to score and prioritize pending experiments based on expected revenue impact.
+   * Executes the experiment_ranking.kotoba pipeline to score and rank growth experiment candidates for a given tenant.
    */
   export interface Params {
+    readonly candidateStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,17 +113,17 @@ export namespace rankExperimentCandidates {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly experimentName: ActionParam.PrimitiveType<'string'>;
+    readonly experimentCode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly hypothesis: ActionParam.PrimitiveType<'string'>;
 
-    readonly isArchived?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly priorityScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly rankScore: ActionParam.PrimitiveType<'double'>;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace rankExperimentCandidates {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Invokes experiment_ranking.kotoba to score and prioritize pending experiments based on expected revenue impact.
+     * Executes the experiment_ranking.kotoba pipeline to score and rank growth experiment candidates for a given tenant.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: rankExperimentCandidates.Params,
@@ -132,29 +148,31 @@ export namespace rankExperimentCandidates {
 }
 
 /**
- * Invokes experiment_ranking.kotoba to score and prioritize pending experiments based on expected revenue impact.
+ * Executes the experiment_ranking.kotoba pipeline to score and rank growth experiment candidates for a given tenant.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [candidateStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} experimentName
+ * @param {ActionParam.PrimitiveType<"string">} experimentCode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} hypothesis
- * @param {ActionParam.PrimitiveType<"boolean">} [isArchived]
- * @param {ActionParam.PrimitiveType<"double">} [priorityScore]
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} rankScore
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface rankExperimentCandidates extends ActionDefinition<rankExperimentCandidates.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'rankExperimentCandidates';
-    description: 'Invokes experiment_ranking.kotoba to score and prioritize pending experiments based on expected revenue impact.';
+    description: 'Executes the experiment_ranking.kotoba pipeline to score and rank growth experiment candidates for a given tenant.';
     displayName: 'Rank Experiment Candidates';
     modifiedEntities: {
       RevenueExperiment: {

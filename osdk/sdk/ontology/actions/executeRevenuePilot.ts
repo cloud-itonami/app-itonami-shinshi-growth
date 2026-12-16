@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace executeRevenuePilot {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,14 +47,26 @@ export namespace executeRevenuePilot {
       nullable: false;
       type: 'string';
     };
-    isCompleted: {
-      displayName: 'IsCompleted';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    runLabel: {
-      displayName: 'RunLabel';
+    pilotStatus: {
+      displayName: 'PilotStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    runId: {
+      displayName: 'RunId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -56,20 +74,8 @@ export namespace executeRevenuePilot {
     startedAt: {
       displayName: 'StartedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
-    };
-    tickCount: {
-      displayName: 'TickCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    totalRevenueDelta: {
-      displayName: 'TotalRevenueDelta';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +92,11 @@ export namespace executeRevenuePilot {
   };
 
   /**
-   * Launches a new revenue agent pilot run for a tenant using the revenue_pilot.kotoba simulation loop.
+   * Transitions a revenue pilot run from VALIDATE_ONLY to VALIDATE_AND_EXECUTE, binding the validation digest and launching the growth loop.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +107,15 @@ export namespace executeRevenuePilot {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly runLabel: ActionParam.PrimitiveType<'string'>;
+    readonly pilotStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly tickCount: ActionParam.PrimitiveType<'integer'>;
+    readonly runId: ActionParam.PrimitiveType<'string'>;
 
-    readonly totalRevenueDelta: ActionParam.PrimitiveType<'double'>;
+    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace executeRevenuePilot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Launches a new revenue agent pilot run for a tenant using the revenue_pilot.kotoba simulation loop.
+     * Transitions a revenue pilot run from VALIDATE_ONLY to VALIDATE_AND_EXECUTE, binding the validation digest and launching the growth loop.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: executeRevenuePilot.Params,
@@ -132,29 +140,30 @@ export namespace executeRevenuePilot {
 }
 
 /**
- * Launches a new revenue agent pilot run for a tenant using the revenue_pilot.kotoba simulation loop.
+ * Transitions a revenue pilot run from VALIDATE_ONLY to VALIDATE_AND_EXECUTE, binding the validation digest and launching the growth loop.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
- * @param {ActionParam.PrimitiveType<"string">} runLabel
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
- * @param {ActionParam.PrimitiveType<"integer">} tickCount
- * @param {ActionParam.PrimitiveType<"double">} totalRevenueDelta
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} pilotStatus
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} runId
+ * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface executeRevenuePilot extends ActionDefinition<executeRevenuePilot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'executeRevenuePilot';
-    description: 'Launches a new revenue agent pilot run for a tenant using the revenue_pilot.kotoba simulation loop.';
+    description: 'Transitions a revenue pilot run from VALIDATE_ONLY to VALIDATE_AND_EXECUTE, binding the validation digest and launching the growth loop.';
     displayName: 'Execute Revenue Pilot';
     modifiedEntities: {
       RevenuePilotRun: {

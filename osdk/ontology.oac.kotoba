@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-shinshi-growth")
   (:iri-base "https://itonami.cloud/ns/shinshi-growth-actor#")
-
-  (class :shinshi-growth-actor/RevenueExperiment
-    (:extends [:kotoba/Resource])
-    (:implements [:shinshi-growth-actor/DomainGovernedArtifact])
-    (:primary-key :shinshi-growth-actor/entityId)
-    (:required [:shinshi-growth-actor/entityId :shinshi-growth-actor/experimentName :shinshi-growth-actor/hypothesis :shinshi-growth-actor/status :shinshi-growth-actor/priorityScore :shinshi-growth-actor/isArchived])
-    (:invariant "An experiment must not transition to 'running' unless its priorityScore is above the ranking threshold and no blocking GovernorDirective exi")
-    (:meaning "Governs the state transitions of a revenue experiment from draft through running to completed or archived."))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :shinshi-growth-actor/GrowthTenant
     (:extends [:kotoba/Resource])
-    (:implements [:shinshi-growth-actor/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :shinshi-growth-actor/entityId)
-    (:required [:shinshi-growth-actor/entityId :shinshi-growth-actor/tenantName :shinshi-growth-actor/onboardingStatus :shinshi-growth-actor/monthlyRevenueTarget :shinshi-growth-actor/isActive :shinshi-growth-actor/onboardedAt])
-    (:invariant "A tenant cannot have isActive=true unless onboardingStatus is 'active' and onboardedAt is non-null.")
-    (:meaning "Encapsulates the onboarding state machine for a GrowthTenant managed by tenant_onboarding.kotoba."))
+    (:required [:shinshi-growth-actor/entityId :shinshi-growth-actor/tenantCode :shinshi-growth-actor/legalEntityName :shinshi-growth-actor/onboardingStatus :shinshi-growth-actor/onboardedAt])
+    (:invariant "A RevenuePilotRun must have a valid validationDigest before transitioning to VALIDATE_AND_EXECUTE mode.")
+    (:meaning "Orchestrates the full revenue pilot lifecycle from experiment selection through execution and metric collection."))
 
-  (class :shinshi-growth-actor/ContentPublication
+  (class :shinshi-growth-actor/RevenueExperiment
     (:extends [:kotoba/Resource])
-    (:implements [:shinshi-growth-actor/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :shinshi-growth-actor/entityId)
-    (:required [:shinshi-growth-actor/entityId :shinshi-growth-actor/title :shinshi-growth-actor/channel :shinshi-growth-actor/draftQualityScore :shinshi-growth-actor/publishedAt :shinshi-growth-actor/isPublished])
-    (:invariant "A directive with severity 'blocking' must prevent any ContentPublication from being published for the associated experiment until the direct")
-    (:meaning "Represents a constraint enforced by the MarketingGovernor (governor.kotoba) over growth-LLM outputs."))
-
-  (class :shinshi-growth-actor/GrowthMetric
-    (:extends [:kotoba/Resource])
-    (:implements [:shinshi-growth-actor/DomainGovernedArtifact])
-    (:primary-key :shinshi-growth-actor/entityId)
-    (:required [:shinshi-growth-actor/entityId :shinshi-growth-actor/metricName :shinshi-growth-actor/metricValue :shinshi-growth-actor/baselineValue :shinshi-growth-actor/measuredAt :shinshi-growth-actor/isAboveBaseline])
-    (:invariant "A GrowthMetric's baselineValue must be set before the first measurement; isAboveBaseline is derived, not independently settable.")
-    (:meaning "Establishes the baseline against which GrowthMetric values are compared for anomaly detection."))
-
-  (class :shinshi-growth-actor/GovernorDirective
-    (:extends [:kotoba/Resource])
-    (:implements [:shinshi-growth-actor/DomainGovernedArtifact])
-    (:primary-key :shinshi-growth-actor/entityId)
-    (:required [:shinshi-growth-actor/entityId :shinshi-growth-actor/directiveType :shinshi-growth-actor/rationale :shinshi-growth-actor/severity :shinshi-growth-actor/issuedAt :shinshi-growth-actor/isActive])
-    (:invariant "totalRevenueDelta must equal the sum of all individual tick deltas recorded during the run; isCompleted cannot be true while tickCount is ze")
-    (:meaning "Ensures that a RevenuePilotRun accurately reflects the execution of revenue_agent.kotoba ticks."))
+    (:required [:shinshi-growth-actor/entityId :shinshi-growth-actor/experimentCode :shinshi-growth-actor/hypothesis :shinshi-growth-actor/rankScore :shinshi-growth-actor/candidateStatus])
+    (:invariant "A GrowthTenant cannot have ACTIVE onboardingStatus unless egressPermitted is explicitly set by a GovernorDirective.")
+    (:meaning "Manages the greenfield onboarding pipeline for new club-shinshi tenants onto the itonami platform."))
 
   (class :shinshi-growth-actor/RevenuePilotRun
     (:extends [:kotoba/Resource])
-    (:implements [:shinshi-growth-actor/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :shinshi-growth-actor/entityId)
-    (:required [:shinshi-growth-actor/entityId :shinshi-growth-actor/runLabel :shinshi-growth-actor/tickCount :shinshi-growth-actor/totalRevenueDelta :shinshi-growth-actor/startedAt :shinshi-growth-actor/isCompleted])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A scheduled pilot execution of the revenue agent pipeline (revenue_pilot.kotoba) for a specific tenant."))
+    (:required [:shinshi-growth-actor/entityId :shinshi-growth-actor/runId :shinshi-growth-actor/pilotStatus :shinshi-growth-actor/startedAt])
+    (:invariant "A RevenueExperiment must have a non-null rankScore before its candidateStatus can be set to SELECTED.")
+    (:meaning "Scores and ranks growth experiment candidates using the experiment_ranking.kotoba pipeline."))
 
-  (relation :shinshi-growth-actor/tenantExperiments
+  (class :shinshi-growth-actor/ContentPublication
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shinshi-growth-actor/entityId)
+    (:required [:shinshi-growth-actor/entityId :shinshi-growth-actor/publicationId :shinshi-growth-actor/draftTitle :shinshi-growth-actor/publicationStatus :shinshi-growth-actor/isPublished :shinshi-growth-actor/publishedAt])
+    (:invariant "Every GovernorDirective must reference exactly one RevenuePilotRun and must include a non-empty rationale.")
+    (:meaning "Enforces MarketingGovernor policy directives across all growth operations and tenant egress postures."))
+
+  (class :shinshi-growth-actor/GovernorDirective
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shinshi-growth-actor/entityId)
+    (:required [:shinshi-growth-actor/entityId :shinshi-growth-actor/directiveId :shinshi-growth-actor/directiveType :shinshi-growth-actor/rationale :shinshi-growth-actor/isEnforced :shinshi-growth-actor/issuedAt])
+    (:invariant "A GrowthMetric must be linked to exactly one RevenuePilotRun and must have a non-null metricValue.")
+    (:meaning "Captures and aggregates growth metrics from revenue pilot runs for outcome evaluation."))
+
+  (class :shinshi-growth-actor/GrowthMetric
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shinshi-growth-actor/entityId)
+    (:required [:shinshi-growth-actor/entityId :shinshi-growth-actor/metricCode :shinshi-growth-actor/metricName :shinshi-growth-actor/metricValue :shinshi-growth-actor/isBaseline :shinshi-growth-actor/measuredAt])
+    (:invariant "A ContentPublication cannot have isPublished=true unless its publicationStatus is PUBLISHED.")
+    (:meaning "Manages the content publication pipeline from draft creation through review and distribution."))
+
+  (relation :shinshi-growth-actor/tenantExperiment
     (:from :shinshi-growth-actor/GrowthTenant)
     (:to :shinshi-growth-actor/RevenueExperiment)
     (:foreign-key :shinshi-growth-actor/entityId))
 
-  (relation :shinshi-growth-actor/experimentPublications
+  (relation :shinshi-growth-actor/experimentPilotRun
     (:from :shinshi-growth-actor/RevenueExperiment)
-    (:to :shinshi-growth-actor/ContentPublication)
-    (:foreign-key :shinshi-growth-actor/entityId))
-
-  (relation :shinshi-growth-actor/tenantMetrics
-    (:from :shinshi-growth-actor/GrowthTenant)
-    (:to :shinshi-growth-actor/GrowthMetric)
-    (:foreign-key :shinshi-growth-actor/entityId))
-
-  (relation :shinshi-growth-actor/tenantPilotRuns
-    (:from :shinshi-growth-actor/GrowthTenant)
     (:to :shinshi-growth-actor/RevenuePilotRun)
     (:foreign-key :shinshi-growth-actor/entityId))
 
-  (relation :shinshi-growth-actor/directiveExperiments
-    (:from :shinshi-growth-actor/GovernorDirective)
-    (:to :shinshi-growth-actor/RevenueExperiment)
+  (relation :shinshi-growth-actor/pilotRunMetric
+    (:from :shinshi-growth-actor/RevenuePilotRun)
+    (:to :shinshi-growth-actor/GrowthMetric)
     (:foreign-key :shinshi-growth-actor/entityId))
+
+  (relation :shinshi-growth-actor/tenantPublication
+    (:from :shinshi-growth-actor/GrowthTenant)
+    (:to :shinshi-growth-actor/ContentPublication)
+    (:foreign-key :shinshi-growth-actor/entityId))
+
+  (relation :shinshi-growth-actor/governorDirectiveTarget
+    (:from :shinshi-growth-actor/GovernorDirective)
+    (:to :shinshi-growth-actor/RevenuePilotRun)
+    (:foreign-key :shinshi-growth-actor/entityId))
+
+  (cross-relation :shinshi-growth-actor/shinshiGrowthActorToRepositoryAnchor
+    (:from :shinshi-growth-actor/GrowthTenant)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :shinshi-growth-actor/repositoryAnchorId))
+
+  (cross-relation :shinshi-growth-actor/shinshiGrowthActorToCanonicalParent
+    (:from :shinshi-growth-actor/GrowthTenant)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :shinshi-growth-actor/canonicalTargetId))
 
   (action :shinshi-growth-actor/onboard-growth-tenant
     (:target :shinshi-growth-actor/GrowthTenant)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates the tenant_onboarding pipeline for a new club-shinshi tenant, setting up initial configuration and revenue targets."))
+    (:meaning "Registers a new club-shinshi tenant onto the itonami growth-loop platform, initiating the onboarding pipeline and setting initial egress posture."))
 
   (action :shinshi-growth-actor/rank-experiment-candidates
     (:target :shinshi-growth-actor/RevenueExperiment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Invokes experiment_ranking.kotoba to score and prioritize pending experiments based on expected revenue impact."))
-
-  (action :shinshi-growth-actor/publish-content-draft
-    (:target :shinshi-growth-actor/ContentPublication)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Triggers the publisher pipeline to distribute a growth-LLM-drafted content piece to the designated channel."))
+    (:meaning "Executes the experiment_ranking.kotoba pipeline to score and rank growth experiment candidates for a given tenant."))
 
   (action :shinshi-growth-actor/execute-revenue-pilot
     (:target :shinshi-growth-actor/RevenuePilotRun)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Launches a new revenue agent pilot run for a tenant using the revenue_pilot.kotoba simulation loop."))
+    (:meaning "Transitions a revenue pilot run from VALIDATE_ONLY to VALIDATE_AND_EXECUTE, binding the validation digest and launching the growth loop."))
+
+  (action :shinshi-growth-actor/publish-content-draft
+    (:target :shinshi-growth-actor/ContentPublication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Promotes a content draft from DRAFT or REVIEWING state to PUBLISHED, distributing it to the target tenant."))
 
   (action :shinshi-growth-actor/issue-governor-directive
     (:target :shinshi-growth-actor/GovernorDirective)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new directive from the MarketingGovernor to constrain growth-LLM behavior or escalate a concern."))
+    (:meaning "Issues a MarketingGovernor directive to approve, reject, or adjust the execution posture of a revenue pilot run."))
 
 )

@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace issueGovernorDirective {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    directiveId: {
+      displayName: 'DirectiveId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     directiveType: {
       displayName: 'DirectiveType';
@@ -47,8 +59,8 @@ export namespace issueGovernorDirective {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isEnforced: {
+      displayName: 'IsEnforced';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -59,16 +71,22 @@ export namespace issueGovernorDirective {
       nullable: true;
       type: 'timestamp';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     rationale: {
       displayName: 'Rationale';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    severity: {
-      displayName: 'Severity';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +104,14 @@ export namespace issueGovernorDirective {
   };
 
   /**
-   * Creates a new directive from the MarketingGovernor to constrain growth-LLM behavior or escalate a concern.
+   * Issues a MarketingGovernor directive to approve, reject, or adjust the execution posture of a revenue pilot run.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly directiveId: ActionParam.PrimitiveType<'string'>;
 
     readonly directiveType: ActionParam.PrimitiveType<'string'>;
 
@@ -101,13 +123,15 @@ export namespace issueGovernorDirective {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isEnforced?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly issuedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly rationale: ActionParam.PrimitiveType<'string'>;
 
-    readonly severity: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace issueGovernorDirective {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new directive from the MarketingGovernor to constrain growth-LLM behavior or escalate a concern.
+     * Issues a MarketingGovernor directive to approve, reject, or adjust the execution posture of a revenue pilot run.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issueGovernorDirective.Params,
@@ -132,29 +156,32 @@ export namespace issueGovernorDirective {
 }
 
 /**
- * Creates a new directive from the MarketingGovernor to constrain growth-LLM behavior or escalate a concern.
+ * Issues a MarketingGovernor directive to approve, reject, or adjust the execution posture of a revenue pilot run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} directiveId
  * @param {ActionParam.PrimitiveType<"string">} directiveType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isEnforced]
  * @param {ActionParam.PrimitiveType<"timestamp">} [issuedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} rationale
- * @param {ActionParam.PrimitiveType<"string">} severity
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface issueGovernorDirective extends ActionDefinition<issueGovernorDirective.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issueGovernorDirective';
-    description: 'Creates a new directive from the MarketingGovernor to constrain growth-LLM behavior or escalate a concern.';
+    description: 'Issues a MarketingGovernor directive to approve, reject, or adjust the execution posture of a revenue pilot run.';
     displayName: 'Issue Governor Directive';
     modifiedEntities: {
       GovernorDirective: {

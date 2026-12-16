@@ -2,8 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { GrowthTenant } from './GrowthTenant.js';
-import type { ContentPublication } from './ContentPublication.js';
-import type { GovernorDirective } from './GovernorDirective.js';
+import type { RevenuePilotRun } from './RevenuePilotRun.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +18,39 @@ import type {
 
 export namespace RevenueExperiment {
   export type PropertyKeys =
+    | 'candidateStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'experimentName'
+    | 'experimentCode'
     | 'governanceStatus'
     | 'hypothesis'
-    | 'isArchived'
-    | 'priorityScore'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'rankScore'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly directive: $SingleLinkAccessor<GovernorDirective>;
-    readonly publications: ContentPublication.ObjectSet;
+    readonly pilotRuns: RevenuePilotRun.ObjectSet;
     readonly tenant: $SingleLinkAccessor<GrowthTenant>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CandidateStatus'
+     */
+    readonly candidateStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,9 +78,9 @@ export namespace RevenueExperiment {
     /**
      *   property status: active
      *
-     *   display name: 'ExperimentName'
+     *   display name: 'ExperimentCode'
      */
-    readonly experimentName: $PropType['string'] | undefined;
+    readonly experimentCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,21 +96,21 @@ export namespace RevenueExperiment {
     /**
      *   property status: active
      *
-     *   display name: 'IsArchived'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isArchived: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PriorityScore'
+     *   display name: 'RankScore'
      */
-    readonly priorityScore: $PropType['double'] | undefined;
+    readonly rankScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +153,7 @@ export interface RevenueExperiment extends $ObjectTypeDefinition {
     strictProps: RevenueExperiment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RevenueExperiment';
-    description: 'A growth experiment targeting revenue uplift for a club-shinshi tenant, managed through the experiment ranking pipeline.';
+    description: 'A ranked growth experiment candidate scoped to a specific tenant, used to drive revenue pilot runs through controlled A/B or phased rollout.';
     displayName: 'Revenue Experiment';
     icon: {
       type: 'blueprint';
@@ -150,20 +162,31 @@ export interface RevenueExperiment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      directive: $ObjectMetadata.Link<GovernorDirective, false>;
-      publications: $ObjectMetadata.Link<ContentPublication, true>;
+      pilotRuns: $ObjectMetadata.Link<RevenuePilotRun, true>;
       tenant: $ObjectMetadata.Link<GrowthTenant, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CandidateStatus'
+       */
+      candidateStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +214,9 @@ export interface RevenueExperiment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExperimentName'
+       *   display name: 'ExperimentCode'
        */
-      experimentName: $PropertyDef<'string', 'nullable', 'single'>;
+      experimentCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,21 +232,21 @@ export interface RevenueExperiment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsArchived'
+       *   display name: 'OntologyVerificationState'
        */
-      isArchived: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PriorityScore'
+       *   display name: 'RankScore'
        */
-      priorityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      rankScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

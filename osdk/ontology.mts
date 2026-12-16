@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,170 +34,143 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-shinshi-growth under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objRevenueExperiment = defineObject({
-  apiName: "RevenueExperiment",
-  displayName: "Revenue Experiment",
-  pluralDisplayName: "Revenue Experiments",
-  description: "A growth experiment targeting revenue uplift for a club-shinshi tenant, managed through the experiment ranking pipeline.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    experimentName: str(),
-    hypothesis: str(),
-    status: str(),
-    priorityScore: dbl(),
-    isArchived: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objGrowthTenant = defineObject({
   apiName: "GrowthTenant",
   displayName: "Growth Tenant",
   pluralDisplayName: "Growth Tenants",
-  description: "A club-shinshi tenant onboarded onto the itonami growth-loop-as-a-service platform.",
+  description: "A registered club-shinshi tenant onboarded onto the itonami growth-loop platform, representing a distinct legal entity receiving growth-LLM services.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    tenantName: str(),
+    tenantCode: str(),
+    legalEntityName: str(),
     onboardingStatus: str(),
-    monthlyRevenueTarget: dbl(),
-    isActive: bool(),
     onboardedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objContentPublication = defineObject({
-  apiName: "ContentPublication",
-  displayName: "Content Publication",
-  pluralDisplayName: "Content Publications",
-  description: "A piece of marketing content drafted by the growth-LLM and published via the publisher pipeline.",
+export const objRevenueExperiment = defineObject({
+  apiName: "RevenueExperiment",
+  displayName: "Revenue Experiment",
+  pluralDisplayName: "Revenue Experiments",
+  description: "A ranked growth experiment candidate scoped to a specific tenant, used to drive revenue pilot runs through controlled A/B or phased rollout.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    title: str(),
-    channel: str(),
-    draftQualityScore: dbl(),
-    publishedAt: ts(),
-    isPublished: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objGrowthMetric = defineObject({
-  apiName: "GrowthMetric",
-  displayName: "Growth Metric",
-  pluralDisplayName: "Growth Metrics",
-  description: "A measured metric tracked by metrics.kotoba for evaluating experiment and tenant performance.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    metricName: str(),
-    metricValue: dbl(),
-    baselineValue: dbl(),
-    measuredAt: ts(),
-    isAboveBaseline: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objGovernorDirective = defineObject({
-  apiName: "GovernorDirective",
-  displayName: "Governor Directive",
-  pluralDisplayName: "Governor Directives",
-  description: "A directive issued by the MarketingGovernor (governor.kotoba) to constrain or guide growth-LLM behavior.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    directiveType: str(),
-    rationale: str(),
-    severity: str(),
-    issuedAt: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    experimentCode: str(),
+    hypothesis: str(),
+    rankScore: dbl(),
+    candidateStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,28 +180,110 @@ export const objRevenuePilotRun = defineObject({
   apiName: "RevenuePilotRun",
   displayName: "Revenue Pilot Run",
   pluralDisplayName: "Revenue Pilot Runs",
-  description: "A scheduled pilot execution of the revenue agent pipeline (revenue_pilot.kotoba) for a specific tenant.",
+  description: "An executed revenue pilot run binding an experiment to a tenant, tracking the full lifecycle from VALIDATE_ONLY admission through VALIDATE_AND_EXECUTE.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    runLabel: str(),
-    tickCount: int(),
-    totalRevenueDelta: dbl(),
+    runId: str(),
+    pilotStatus: str(),
     startedAt: ts(),
-    isCompleted: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkTenantExperiments = defineLink({
-  apiName: "tenantExperiments",
+export const objContentPublication = defineObject({
+  apiName: "ContentPublication",
+  displayName: "Content Publication",
+  pluralDisplayName: "Content Publications",
+  description: "A published content draft produced by the growth-LLM pipeline, distributed to tenants as part of the revenue growth loop.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    publicationId: str(),
+    draftTitle: str(),
+    publicationStatus: str(),
+    isPublished: bool(),
+    publishedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objGovernorDirective = defineObject({
+  apiName: "GovernorDirective",
+  displayName: "Governor Directive",
+  pluralDisplayName: "Governor Directives",
+  description: "A directive issued by the MarketingGovernor to enforce policy, approve or reject growth operations, or adjust tenant egress posture.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    directiveId: str(),
+    directiveType: str(),
+    rationale: str(),
+    isEnforced: bool(),
+    issuedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objGrowthMetric = defineObject({
+  apiName: "GrowthMetric",
+  displayName: "Growth Metric",
+  pluralDisplayName: "Growth Metrics",
+  description: "A measured growth metric captured during a revenue pilot run, used to evaluate experiment outcomes and tenant performance.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    metricCode: str(),
+    metricName: str(),
+    metricValue: dbl(),
+    isBaseline: bool(),
+    measuredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkTenantExperiment = defineLink({
+  apiName: "tenantExperiment",
   one: {
     object: objGrowthTenant,
     metadata: {
@@ -247,56 +305,10 @@ export const linkTenantExperiments = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkExperimentPublications = defineLink({
-  apiName: "experimentPublications",
+export const linkExperimentPilotRun = defineLink({
+  apiName: "experimentPilotRun",
   one: {
     object: objRevenueExperiment,
-    metadata: {
-      apiName: "publications",
-      displayName: "publications",
-      pluralDisplayName: "publications",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objContentPublication,
-    metadata: {
-      apiName: "experiment",
-      displayName: "experiment",
-      pluralDisplayName: "experiment",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkTenantMetrics = defineLink({
-  apiName: "tenantMetrics",
-  one: {
-    object: objGrowthTenant,
-    metadata: {
-      apiName: "metrics",
-      displayName: "metrics",
-      pluralDisplayName: "metrics",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objGrowthMetric,
-    metadata: {
-      apiName: "tenant",
-      displayName: "tenant",
-      pluralDisplayName: "tenant",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkTenantPilotRuns = defineLink({
-  apiName: "tenantPilotRuns",
-  one: {
-    object: objGrowthTenant,
     metadata: {
       apiName: "pilotRuns",
       displayName: "pilotRuns",
@@ -307,6 +319,52 @@ export const linkTenantPilotRuns = defineLink({
   toMany: {
     object: objRevenuePilotRun,
     metadata: {
+      apiName: "experiment",
+      displayName: "experiment",
+      pluralDisplayName: "experiment",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkPilotRunMetric = defineLink({
+  apiName: "pilotRunMetric",
+  one: {
+    object: objRevenuePilotRun,
+    metadata: {
+      apiName: "metrics",
+      displayName: "metrics",
+      pluralDisplayName: "metrics",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGrowthMetric,
+    metadata: {
+      apiName: "pilotRun",
+      displayName: "pilotRun",
+      pluralDisplayName: "pilotRun",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkTenantPublication = defineLink({
+  apiName: "tenantPublication",
+  one: {
+    object: objGrowthTenant,
+    metadata: {
+      apiName: "publications",
+      displayName: "publications",
+      pluralDisplayName: "publications",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objContentPublication,
+    metadata: {
       apiName: "tenant",
       displayName: "tenant",
       pluralDisplayName: "tenant",
@@ -316,40 +374,86 @@ export const linkTenantPilotRuns = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDirectiveExperiments = defineLink({
-  apiName: "directiveExperiments",
+export const linkGovernorDirectiveTarget = defineLink({
+  apiName: "governorDirectiveTarget",
   one: {
     object: objGovernorDirective,
     metadata: {
-      apiName: "experiments",
-      displayName: "experiments",
-      pluralDisplayName: "experiments",
+      apiName: "directives",
+      displayName: "directives",
+      pluralDisplayName: "directives",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRevenueExperiment,
+    object: objRevenuePilotRun,
     metadata: {
-      apiName: "directive",
-      displayName: "directive",
-      pluralDisplayName: "directive",
+      apiName: "pilotRun",
+      displayName: "pilotRun",
+      pluralDisplayName: "pilotRun",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "shinshiGrowthActorToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "shinshiGrowthActorGovernedRecords",
+      displayName: "shinshiGrowthActorGovernedRecords",
+      pluralDisplayName: "shinshiGrowthActorGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGrowthTenant,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "shinshiGrowthActorToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "shinshiGrowthActorDomainItems",
+      displayName: "shinshiGrowthActorDomainItems",
+      pluralDisplayName: "shinshiGrowthActorDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGrowthTenant,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionOnboardGrowthTenant = defineCreateObjectAction({
   objectType: objGrowthTenant,
   apiName: "onboard-growth-tenant",
   displayName: "Onboard Growth Tenant",
-  description: "Initiates the tenant_onboarding pipeline for a new club-shinshi tenant, setting up initial configuration and revenue targets.",
+  description: "Registers a new club-shinshi tenant onto the itonami growth-loop platform, initiating the onboarding pipeline and setting initial egress posture.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    tenantName: reqStr(),
+    tenantCode: reqStr(),
+    legalEntityName: reqStr(),
     onboardingStatus: reqStr(),
-    monthlyRevenueTarget: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,32 +466,13 @@ export const actionRankExperimentCandidates = defineCreateObjectAction({
   objectType: objRevenueExperiment,
   apiName: "rank-experiment-candidates",
   displayName: "Rank Experiment Candidates",
-  description: "Invokes experiment_ranking.kotoba to score and prioritize pending experiments based on expected revenue impact.",
+  description: "Executes the experiment_ranking.kotoba pipeline to score and rank growth experiment candidates for a given tenant.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    experimentName: reqStr(),
+    experimentCode: reqStr(),
     hypothesis: reqStr(),
-    status: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionPublishContentDraft = defineCreateObjectAction({
-  objectType: objContentPublication,
-  apiName: "publish-content-draft",
-  displayName: "Publish Content Draft",
-  description: "Triggers the publisher pipeline to distribute a growth-LLM-drafted content piece to the designated channel.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    title: reqStr(),
-    channel: reqStr(),
-    draftQualityScore: reqDbl(),
+    rankScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,13 +485,32 @@ export const actionExecuteRevenuePilot = defineCreateObjectAction({
   objectType: objRevenuePilotRun,
   apiName: "execute-revenue-pilot",
   displayName: "Execute Revenue Pilot",
-  description: "Launches a new revenue agent pilot run for a tenant using the revenue_pilot.kotoba simulation loop.",
+  description: "Transitions a revenue pilot run from VALIDATE_ONLY to VALIDATE_AND_EXECUTE, binding the validation digest and launching the growth loop.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    runLabel: reqStr(),
-    tickCount: reqInt(),
-    totalRevenueDelta: reqDbl(),
+    runId: reqStr(),
+    pilotStatus: reqStr(),
+    startedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPublishContentDraft = defineCreateObjectAction({
+  objectType: objContentPublication,
+  apiName: "publish-content-draft",
+  displayName: "Publish Content Draft",
+  description: "Promotes a content draft from DRAFT or REVIEWING state to PUBLISHED, distributing it to the target tenant.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    publicationId: reqStr(),
+    draftTitle: reqStr(),
+    publicationStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,13 +523,13 @@ export const actionIssueGovernorDirective = defineCreateObjectAction({
   objectType: objGovernorDirective,
   apiName: "issue-governor-directive",
   displayName: "Issue Governor Directive",
-  description: "Creates a new directive from the MarketingGovernor to constrain growth-LLM behavior or escalate a concern.",
+  description: "Issues a MarketingGovernor directive to approve, reject, or adjust the execution posture of a revenue pilot run.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    directiveId: reqStr(),
     directiveType: reqStr(),
     rationale: reqStr(),
-    severity: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

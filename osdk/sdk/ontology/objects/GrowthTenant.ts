@@ -2,8 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RevenueExperiment } from './RevenueExperiment.js';
-import type { GrowthMetric } from './GrowthMetric.js';
-import type { RevenuePilotRun } from './RevenuePilotRun.js';
+import type { ContentPublication } from './ContentPublication.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +20,35 @@ import type {
 
 export namespace GrowthTenant {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'monthlyRevenueTarget'
+    | 'legalEntityName'
     | 'onboardedAt'
     | 'onboardingStatus'
-    | 'tenantName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'tenantCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly experiments: RevenueExperiment.ObjectSet;
-    readonly metrics: GrowthMetric.ObjectSet;
-    readonly pilotRuns: RevenuePilotRun.ObjectSet;
+    readonly publications: ContentPublication.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +82,9 @@ export namespace GrowthTenant {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'LegalEntityName'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'MonthlyRevenueTarget'
-     */
-    readonly monthlyRevenueTarget: $PropType['double'] | undefined;
+    readonly legalEntityName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,9 +100,21 @@ export namespace GrowthTenant {
     /**
      *   property status: active
      *
-     *   display name: 'TenantName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly tenantName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TenantCode'
+     */
+    readonly tenantCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +157,7 @@ export interface GrowthTenant extends $ObjectTypeDefinition {
     strictProps: GrowthTenant.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GrowthTenant';
-    description: 'A club-shinshi tenant onboarded onto the itonami growth-loop-as-a-service platform.';
+    description: 'A registered club-shinshi tenant onboarded onto the itonami growth-loop platform, representing a distinct legal entity receiving growth-LLM services.';
     displayName: 'Growth Tenant';
     icon: {
       type: 'blueprint';
@@ -150,20 +166,27 @@ export interface GrowthTenant extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       experiments: $ObjectMetadata.Link<RevenueExperiment, true>;
-      metrics: $ObjectMetadata.Link<GrowthMetric, true>;
-      pilotRuns: $ObjectMetadata.Link<RevenuePilotRun, true>;
+      publications: $ObjectMetadata.Link<ContentPublication, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +220,9 @@ export interface GrowthTenant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'LegalEntityName'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'MonthlyRevenueTarget'
-       */
-      monthlyRevenueTarget: $PropertyDef<'double', 'nullable', 'single'>;
+      legalEntityName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,9 +238,21 @@ export interface GrowthTenant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TenantName'
+       *   display name: 'OntologyVerificationState'
        */
-      tenantName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TenantCode'
+       */
+      tenantCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RevenueExperiment } from './RevenueExperiment.js';
+import type { GrowthTenant } from './GrowthTenant.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,33 @@ import type {
 
 export namespace ContentPublication {
   export type PropertyKeys =
-    | 'channel'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'draftQualityScore'
+    | 'draftTitle'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isPublished'
+    | 'ontologyVerificationState'
+    | 'publicationId'
+    | 'publicationStatus'
     | 'publishedAt'
-    | 'title'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly experiment: $SingleLinkAccessor<RevenueExperiment>;
+    readonly tenant: $SingleLinkAccessor<GrowthTenant>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Channel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly channel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +53,9 @@ export namespace ContentPublication {
     /**
      *   property status: active
      *
-     *   display name: 'DraftQualityScore'
+     *   display name: 'DraftTitle'
      */
-    readonly draftQualityScore: $PropType['double'] | undefined;
+    readonly draftTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +89,33 @@ export namespace ContentPublication {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationId'
+     */
+    readonly publicationId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationStatus'
+     */
+    readonly publicationStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Title'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly title: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ContentPublication extends $ObjectTypeDefinition {
     strictProps: ContentPublication.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ContentPublication';
-    description: 'A piece of marketing content drafted by the growth-LLM and published via the publisher pipeline.';
+    description: 'A published content draft produced by the growth-LLM pipeline, distributed to tenants as part of the revenue growth loop.';
     displayName: 'Content Publication';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface ContentPublication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      experiment: $ObjectMetadata.Link<RevenueExperiment, false>;
+      tenant: $ObjectMetadata.Link<GrowthTenant, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,9 @@ export interface ContentPublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Channel'
+       *   display name: 'CanonicalTargetId'
        */
-      channel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +194,9 @@ export interface ContentPublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DraftQualityScore'
+       *   display name: 'DraftTitle'
        */
-      draftQualityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      draftTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +230,33 @@ export interface ContentPublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationId'
+       */
+      publicationId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationStatus'
+       */
+      publicationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Title'
+       *   display name: 'RepositoryAnchorId'
        */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

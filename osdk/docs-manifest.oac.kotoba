@@ -1,0 +1,48 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-shinshi-growth
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.shinshigrowthactor.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-shinshi-growth")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 6)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 7326)
+    (:md/sha256 "e1e95928551ca4a2ea339529b208daab340bcdb43e21bba704fb76fa4cbff2ad"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/business-model.md")
+    (:md/role :doc)
+    (:md/bytes 3811)
+    (:md/sha256 "92ab7f01c8ac3a0805c46fed2c329b24d6cb014f628d4abdf8efda801835e752"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-guide.md")
+    (:md/role :doc)
+    (:md/bytes 9549)
+    (:md/sha256 "0ab30b03e48a0116cbfd2bf5b28d50b45fa241109d584d6d020449a4ff5b0bec"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/revenue-pilot-runbook.md")
+    (:md/role :doc)
+    (:md/bytes 2659)
+    (:md/sha256 "0fc95c6b7dbea8ca8bb734b1bf333c73c90a8e635f8a3ef70f6767e6376145af"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 1042)
+    (:md/sha256 "39d78eb9f5a30a7784efc9e1275523372359b0659eaa4646a799ea9d5730c4ff"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "hermes/profiles/shinshi-mktg/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2443)
+    (:md/sha256 "4038007ea8aeba22d7efb3ec6a565c52d23d48ec195126db060ec1d70588d483"))
+
+)
